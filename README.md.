@@ -1,0 +1,30 @@
+# AL-ZHIS TRADING AI
+
+Plateforme éducative d'analyse technique des marchés financiers.
+
+## Marchés disponibles
+- EUR/USD
+- XAU/USD (Or)
+- BTC/USD (Bitcoin)
+
+## Fonctionnalités
+- Analyse des moyennes mobiles EMA 20 et EMA 50.
+- Analyse de l'indicateur RSI 14.
+- Génération de signaux ACHAT, VENTE ou ATTENTE.
+- Analyse sur plusieurs unités de temps.
+- Évaluation de la convergence des indicateurs.
+
+## Installation
+Installer les dépendances avec la commande :
+
+pip install -r requirements.txt
+
+## Lancement de la plateforme
+Exécuter la commande :
+
+uvicorn app:app --host 0.0.0.0 --port 8000
+
+## Mode de fonctionnement
+Cette plateforme sert à l'apprentissage et à la simulation.
+
+Aucune exécution de transactions réelles n'est activée.
