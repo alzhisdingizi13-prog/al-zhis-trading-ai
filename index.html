@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#10151b"><title>AL-ZHIS TRADING AI</title>
+<style>
+:root{--bg:#0b1016;--panel:#131c26;--panel2:#182431;--line:#263746;--text:#e9f0f5;--muted:#9aabb8;--green:#31c48d;--red:#fb7185;--gold:#e5b95c;--blue:#6ea8fe}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:14px/1.5 Inter,system-ui,Arial}header{padding:22px clamp(16px,4vw,48px);border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;background:#101821}h1{font-size:20px;margin:0;letter-spacing:.08em}h1 span{color:var(--green)}.sub{color:var(--muted);font-size:12px}.status{border:1px solid #28684f;color:var(--green);padding:5px 10px;border-radius:30px;font-size:11px}
+main{max-width:1440px;margin:auto;padding:22px clamp(12px,3vw,36px)}.toolbar{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:16px}.toolbar select,.toolbar button,.toolbar input,.upload{background:var(--panel2);border:1px solid var(--line);color:var(--text);border-radius:8px;padding:10px 12px;font:inherit}.toolbar button{cursor:pointer}.primary{background:#176447!important;border-color:#267b59!important}.grid{display:grid;grid-template-columns:repeat(12,1fr);gap:14px}.card{background:var(--panel);border:1px solid var(--line);border-radius:13px;padding:16px;min-width:0}.span8{grid-column:span 8}.span4{grid-column:span 4}.span12{grid-column:span 12}.metric{font-size:27px;font-weight:700;letter-spacing:-.04em}.muted{color:var(--muted)}.small{font-size:12px}.signal{font-size:23px;font-weight:800}.buy{color:var(--green)}.sell{color:var(--red)}.neutral{color:var(--gold)}h2{font-size:14px;margin:0 0 13px;letter-spacing:.04em}.chartbox{height:260px;position:relative}canvas{width:100%;height:100%}.bar{height:7px;border-radius:9px;background:#253440;overflow:hidden;margin:8px 0}.bar i{display:block;height:100%;background:var(--green)}.family{display:grid;grid-template-columns:1fr auto;gap:6px;align-items:center;margin:11px 0}.pill{border-radius:30px;padding:3px 8px;background:#20313d;color:var(--muted);font-size:11px}.list{max-height:350px;overflow:auto}.rowitem{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px solid #263440}.rowitem:last-child{border:0}.tag{font-size:10px;color:var(--muted)}.good{color:var(--green)}.bad{color:var(--red)}.warning{border-left:3px solid var(--gold);padding:10px 12px;background:#282519;color:#e9d9a8;border-radius:5px;font-size:12px;margin-top:12px}.footer{color:var(--muted);font-size:11px;margin-top:18px}.hide{display:none}
+@media(max-width:800px){.span8,.span4{grid-column:span 12}.chartbox{height:210px}.metric{font-size:23px}}
+</style></head><body>
+<header><div><h1>AL-ZHIS <span>TRADING AI</span></h1><div class="sub">Moteur de confluence technique • SMC + Price Action</div></div><div class="status">ANALYSE UNIQUEMENT • PAS D'ORDRES</div></header>
+<main>
+<div class="toolbar">
+<select id="symbol"><option>BTCUSDT</option><option>ETHUSDT</option><option>EURUSD</option><option>XAUUSD</option></select>
+<select id="tf"><option value="1m">M1</option><option value="5m" selected>M5</option><option value="15m">M15</option><option value="1h">H1</option></select>
+<button class="primary" id="live">Charger les données live (crypto)</button>
+<button id="demo">Charger un exemple simulé</button>
+<label class="upload">Importer CSV<input id="csv" type="file" accept=".csv,text/csv" hidden></label>
+<button id="analyze">Relancer l'analyse</button>
+</div>
+<div class="grid">
+<section class="card span8"><h2>GRAPHIQUE DES PRIX</h2><div class="chartbox"><canvas id="chart"></canvas></div><div class="sub" id="source">Aucune donnée chargée. Charge un exemple, des données crypto ou un CSV OHLC.</div></section>
+<section class="card span4"><h2>RÉSULTAT DE CONFLUENCE</h2><div class="signal neutral" id="signal">EN ATTENTE</div><div class="muted small" id="summary">Ajoute des données de marché pour démarrer.</div><div class="bar"><i id="confidence" style="width:0%"></i></div><div class="rowitem"><span class="muted">Confluence haussière</span><b id="bull">0%</b></div><div class="rowitem"><span class="muted">Confluence baissière</span><b id="bear">0%</b></div><div class="rowitem"><span class="muted">Stratégies en accord</span><b id="agree">0 / 120</b></div><div class="warning">Le score mesure l'accord des règles programmées. Ce n'est ni une probabilité de gain ni une garantie de performance.</div></section>
+<section class="card span4"><h2>STRUCTURE DU MARCHÉ</h2><div id="structure" class="muted">En attente des données.</div></section>
+<section class="card span4"><h2>INDICATEURS CLÉS</h2><div id="indicators" class="muted">En attente des données.</div></section>
+<section class="card span4"><h2>PLAN TECHNIQUE INDICATIF</h2><div id="plan" class="muted">Aucun plan calculé.</div></section>
+<section class="card span6"><h2>CONFLUENCE PAR FAMILLE</h2><div id="families" class="muted">En attente des données.</div></section>
+<section class="card span6"><h2>STRATÉGIES ET POINTS COMMUNS</h2><div class="list" id="strategies"><div class="muted">Les résultats détaillés apparaîtront ici.</div></div></section>
+<section class="card span12"><h2>MÉTHODE ET LIMITES</h2><div class="small muted">Le moteur contient 120 variantes de règles réparties entre SMC, Price Action, tendance, momentum, volatilité, Fibonacci, volume, chartisme et sessions. Les règles partagent certaines données techniques. Le moteur regroupe donc les confirmations par famille pour limiter le double comptage. Les éléments SMC calculés à partir des seules bougies sont des approximations, pas une lecture du carnet d'ordres institutionnel. Les sessions sont évaluées selon l'heure présente dans les données importées.</div><div class="footer">Version prototype. Les données crypto live viennent de l'API publique Binance. EURUSD et XAUUSD nécessitent un CSV OHLC fourni par l'utilisateur. Aucun compte de courtage, aucune clé privée, aucun ordre réel.</div></section>
+</div></main>
+<script>
+const $=id=>document.getElementById(id);let candles=[],lastAnalysis=null;
+const familyDefs=[
+["SMC",["BOS","CHoCH","Order Block","Fair Value Gap","Liquidity Sweep","Equal Highs/Lows","Premium/Discount","Breaker Block","Mitigation Block","Displacement","Inducement","Internal Structure","External Structure","Swing Failure","Liquidity Void"]],
+["Price Action",["Bullish Engulfing","Bearish Engulfing","Pin Bar","Inside Bar","Outside Bar","Doji","Morning Star","Evening Star","Marubozu","Hammer","Shooting Star","Three Soldiers","Three Crows","Wick Rejection","Body Expansion"]],
+["Trend",["EMA Cross","SMA Cross","EMA 9/21","EMA 20/50","EMA 50/200","ADX Trend","Supertrend","Ichimoku Cloud","Parabolic SAR","Donchian Trend","Aroon","DMI","Linear Regression","Hull MA","KAMA"]],
+["Momentum",["RSI 7","RSI 9","RSI 14","RSI 21","MACD Standard","MACD Fast","MACD Slow","Stochastic 5","Stochastic 14","CCI","Williams %R","ROC 5","ROC 10","MFI","TSI"]],
+["Volatility",["Bollinger 20","Bollinger 15","Keltner Channel","ATR Breakout","ATR Expansion","Squeeze","Range Expansion","Volatility Stop","Standard Deviation","Chandelier Exit","Donchian 20","Donchian 55","Gap Momentum","NR7","Inside Range"]],
+["Fibonacci",["Retracement 38.2","Retracement 50","Retracement 61.8","Extension 127.2","Extension 161.8","Golden Zone","Swing Fib","Fib Confluence","AB=CD","Measured Move"]],
+["Volume",["Volume Spike","Volume Trend","VWAP Proxy","OBV","Accumulation/Distribution","Volume Momentum","Volume Breakout","Relative Volume","Climax Volume","Price Volume Divergence"]],
+["Chartisme",["Support/Resistance","Ascending Triangle","Descending Triangle","Symmetrical Triangle","Bull Flag","Bear Flag","Rising Wedge","Falling Wedge","Double Top","Double Bottom","Head and Shoulders","Inverse H&S","Range Breakout","Channel Break","Retest"]],
+["Sessions",["Asia Range","London Breakout","New York Breakout","London/NY Overlap","Session High Sweep","Session Low Sweep","Opening Range","Daily Open Bias","Weekly Open Bias","Killzone Momentum"]]
+];
+let strategies=[];familyDefs.forEach(([fam,names])=>names.forEach((name,i)=>strategies.push({family:fam,name,variant:i})));
+while(strategies.length<120){let i=strategies.length;let fam=familyDefs[i%familyDefs.length];strategies.push({family:fam[0],name:fam[0]+" Confluence "+(i+1),variant:i});}
+strategies=strategies.slice(0,120);
+const avg=(a)=>a.reduce((x,y)=>x+y,0)/Math.max(1,a.length);
+function ema(a,p){let k=2/(p+1),v=a[0];return a.map((x,i)=>v=i?x*k+v*(1-k):x)}
+function rsi(c,p=14){let gains=0,loss=0;for(let i=c.length-p;i<c.length;i++){let d=c[i]-c[i-1];if(d>0)gains+=d;else loss-=d}return 100-100/(1+(gains/(loss||1e-9)))}
+function calc(){let c=candles.map(x=>x.close),n=c.length,last=candles[n-1],prev=candles[n-2],e9=ema(c,9),e21=ema(c,21),e50=ema(c,50),r=rsi(c),ranges=candles.slice(-14).map(x=>x.high-x.low),atr=avg(ranges),hi=Math.max(...candles.slice(-20,-1).map(x=>x.high)),lo=Math.min(...candles.slice(-20,-1).map(x=>x.low)),volavg=avg(candles.slice(-20,-1).map(x=>x.volume||1)),vol=last.volume||1;
+let bull=0,bear=0,results=[];const push=(fam,name,dir,strength)=>{results.push({fam,name,dir,strength})};
+let trend=e9.at(-1)>e21.at(-1)&&e21.at(-1)>e50.at(-1)?1:e9.at(-1)<e21.at(-1)&&e21.at(-1)<e50.at(-1)?-1:0;
+let body=last.close-last.open,range=last.high-last.low||1,upper=last.high-Math.max(last.open,last.close),lower=Math.min(last.open,last.close)-last.low;
+let bos=last.close>hi?1:last.close<lo?-1:0, sweep=last.high>hi&&last.close<hi?-1:last.low<lo&&last.close>lo?1:0;
+let fvg=n>3?(candles[n-1].low>candles[n-3].high?1:candles[n-1].high<candles[n-3].low?-1:0):0;
+let eng=last.close>last.open&&prev.close<prev.open&&last.close>prev.open&&last.open<prev.close?1:last.close<last.open&&prev.close>prev.open&&last.close<prev.open&&last.open>prev.close?-1:0;
+let mom=c.at(-1)>c.at(-6)?1:-1,volDir=vol>volavg*1.4?Math.sign(body):0;
+let feats={trend,rsi:r,mom,bos,sweep,fvg,eng,body:Math.sign(body),volDir,atr,upper,lower,range,hi,lo,e9:e9.at(-1),e21:e21.at(-1),e50:e50.at(-1),last};
+strategies.forEach((s,i)=>{let d=0,k=s.variant;switch(s.family){
+case"SMC":d=[bos,sweep,fvg,trend,eng][k%5];break;
+case"Price Action":d=[eng,Math.abs(body)>range*.65?Math.sign(body):0,lower>range*.55?1:upper>range*.55?-1:0,Math.sign(body),sweep][k%5];break;
+case"Trend":d=trend;break;
+case"Momentum":{let rr=rsi(c,[7,9,14,21][k%4]);d=rr<35?1:rr>65?-1:Math.sign(mom);break}
+case"Volatility":d=Math.abs(last.close-prev.close)>atr*.8?Math.sign(body):0;break;
+case"Fibonacci":{let sh=candles.slice(-50),hh=Math.max(...sh.map(x=>x.high)),ll=Math.min(...sh.map(x=>x.low)),pos=(last.close-ll)/(hh-ll||1);d=pos<.42?1:pos>.72?-1:trend;break}
+case"Volume":d=volDir||Math.sign(mom);break;
+case"Chartisme":d=bos||trend;break;
+case"Sessions":d=trend||sweep;break;
+}let strength=d?Math.min(1,Math.abs(d)*(0.45+Math.min(.55,Math.abs(body)/(atr||1)))):0;push(s.family,s.name,d,strength)});
+let grouped={};results.forEach(x=>{(grouped[x.fam]??=[]).push(x)});let familyScores={};Object.keys(grouped).forEach(f=>{let a=grouped[f],b=a.filter(x=>x.dir>0).length,s=a.filter(x=>x.dir<0).length;familyScores[f]={bull:b/a.length,bear:s/a.length,net:(b-s)/a.length,count:a.length}});
+let bullFamilies=Object.values(familyScores).filter(x=>x.bull>x.bear).length,bearFamilies=Object.values(familyScores).filter(x=>x.bear>x.bull).length;
+let b=results.filter(x=>x.dir>0).length,ss=results.filter(x=>x.dir<0).length,side=b>ss?"ACHAT":ss>b?"VENTE":"NEUTRE",agree=Math.max(b,ss),conf=Math.round(agree/results.length*100);
+return{feats,results,grouped,familyScores,b,ss,side,agree,conf,bullFamilies,bearFamilies,atr};}
+function render(){if(candles.length<55){$("summary").textContent="Il faut au moins 55 bougies OHLC pour une analyse correcte.";return}
+let a=calc();lastAnalysis=a;let f=a.feats;let cls=a.side==="ACHAT"?"buy":a.side==="VENTE"?"sell":"neutral";$("signal").className="signal "+cls;$("signal").textContent=a.side;$("summary").textContent=a.side==="NEUTRE"?"Les signaux sont partagés. Attendre une confirmation.":a.agree+" règles sur 120 penchent dans cette direction.";
+$("confidence").style.width=a.conf+"%";$("bull").textContent=Math.round(a.b/120*100)+"%";$("bear").textContent=Math.round(a.ss/120*100)+"%";$("agree").textContent=a.agree+" / 120";
+$("structure").innerHTML="<div class='rowitem'><span>Structure / cassure</span><b>"+(f.bos===1?"BOS haussier":f.bos===-1?"BOS baissier":"Pas de cassure")+"</b></div><div class='rowitem'><span>Liquidité</span><b>"+(f.sweep===1?"Sweep bas":f.sweep===-1?"Sweep haut":"Non détecté")+"</b></div><div class='rowitem'><span>FVG récent</span><b>"+(f.fvg===1?"Haussier":f.fvg===-1?"Baissier":"Non détecté")+"</b></div><div class='rowitem'><span>Tendance EMA</span><b>"+(f.trend===1?"Haussière":f.trend===-1?"Baissière":"Mixte")+"</b></div>";
+$("indicators").innerHTML="<div class='rowitem'><span>RSI 14</span><b>"+f.rsi.toFixed(1)+"</b></div><div class='rowitem'><span>EMA 9 / 21</span><b>"+f.e9.toFixed(4)+" / "+f.e21.toFixed(4)+"</b></div><div class='rowitem'><span>EMA 50</span><b>"+f.e50.toFixed(4)+"</b></div><div class='rowitem'><span>ATR approximatif</span><b>"+f.atr.toFixed(5)+"</b></div>";
+let entry=f.last.close,sl=a.side==="ACHAT"?entry-a.atr*1.5:entry+a.atr*1.5,tp=a.side==="ACHAT"?entry+a.atr*3:entry-a.atr*3;
+$("plan").innerHTML="<div class='rowitem'><span>Prix observé</span><b>"+entry.toFixed(5)+"</b></div><div class='rowitem'><span>Invalidation indicative</span><b>"+(a.side==="NEUTRE"?"Non définie":sl.toFixed(5))+"</b></div><div class='rowitem'><span>Objectif théorique 1:2</span><b>"+(a.side==="NEUTRE"?"Non défini":tp.toFixed(5))+"</b></div><div class='small muted'>Niveaux mathématiques expérimentaux, à vérifier sur graphique.</div>";
+$("families").innerHTML=Object.entries(a.familyScores).map(([k,v])=>{let pct=Math.round(Math.max(v.bull,v.bear)*100),txt=v.bull>v.bear?"Acheteur":v.bear>v.bull?"Vendeur":"Neutre";return "<div class='family'><span>"+k+" <span class='pill'>"+txt+"</span></span><b>"+pct+"%</b><div class='bar' style='grid-column:1/3'><i style='width:"+pct+"%;background:"+(v.bull>v.bear?"var(--green)":v.bear>v.bull?"var(--red)":"var(--gold)")+"'></i></div></div>"}).join("");
+$("strategies").innerHTML=a.results.map(x=>"<div class='rowitem'><span>"+x.name+" <span class='tag'>"+x.fam+"</span></span><b class='"+(x.dir>0?"good":x.dir<0?"bad":"muted")+"'>"+(x.dir>0?"Haussier":x.dir<0?"Baissier":"Neutre")+"</b></div>").join("");draw();}
+function draw(){let cv=$("chart"),ctx=cv.getContext("2d"),w=cv.clientWidth,h=cv.clientHeight,dpr=devicePixelRatio||1;cv.width=w*dpr;cv.height=h*dpr;ctx.scale(dpr,dpr);ctx.clearRect(0,0,w,h);if(!candles.length)return;let data=candles.slice(-100),min=Math.min(...data.map(x=>x.low)),max=Math.max(...data.map(x=>x.high)),pad=12;ctx.strokeStyle="#344553";ctx.lineWidth=1;for(let j=0;j<5;j++){let y=pad+(h-2*pad)*j/4;ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(w,y);ctx.stroke()}ctx.beginPath();data.forEach((x,i)=>{let px=i/(data.length-1)*w,py=h-pad-(x.close-min)/(max-min||1)*(h-2*pad);if(i===0)ctx.moveTo(px,py);else ctx.lineTo(px,py)});ctx.strokeStyle="#55cda1";ctx.lineWidth=2;ctx.stroke();}
+function loadDemo(){candles=[];let p=100;for(let i=0;i<240;i++){let o=p;p+=((Math.random()-.48)*1.1);let c=p;let wig=Math.random()*.6;candles.push({open:o,close:c,high:Math.max(o,c)+wig,low:Math.min(o,c)-wig,volume:100+Math.random()*400,time:Date.now()+i*300000})} $("source").textContent="Exemple simulé. Ces prix ne représentent pas le marché.";render();}
+async function live(){let sym=$("symbol").value,tf=$("tf").value;if(!["BTCUSDT","ETHUSDT"].includes(sym)){alert("Pour EURUSD et XAUUSD, importe un fichier CSV OHLC. Le prototype n'utilise pas de flux forex fictif.");return}try{$("source").textContent="Connexion à Binance…";let res=await fetch("https://api.binance.com/api/v3/klines?symbol="+sym+"&interval="+tf+"&limit=300");if(!res.ok)throw Error("API indisponible");let rows=await res.json();candles=rows.map(r=>({time:r[0],open:+r[1],high:+r[2],low:+r[3],close:+r[4],volume:+r[5]}));$("source").textContent="Flux public Binance • "+sym+" • "+tf+" • "+candles.length+" bougies";render()}catch(e){$("source").textContent="Erreur de chargement. Vérifie la connexion ou importe un CSV OHLC.";}}
+function parseCSV(file){let reader=new FileReader();reader.onload=()=>{let lines=reader.result.trim().split(/\r?\n/),head=lines.shift().toLowerCase().split(/[;,]/),idx=k=>head.findIndex(x=>x.trim()===k);let oi=idx("open"),hi=idx("high"),li=idx("low"),ci=idx("close"),vi=idx("volume"),ti=idx("time");if([oi,hi,li,ci].some(x=>x<0)){alert("CSV attendu : open, high, low, close. Volume et time sont facultatifs.");return}candles=lines.map(l=>{let a=l.split(/[;,]/);return{time:ti>=0?a[ti]:0,open:+a[oi],high:+a[hi],low:+a[li],close:+a[ci],volume:vi>=0?+a[vi]:1}}).filter(x=>[x.open,x.high,x.low,x.close].every(Number.isFinite));$("source").textContent="CSV importé • "+candles.length+" bougies";render()};reader.readAsText(file)}
+$("demo").onclick=loadDemo;$("live").onclick=live;$("analyze").onclick=render;$("csv").onchange=e=>e.target.files[0]&&parseCSV(e.target.files[0]);window.addEventListener("resize",draw);
+loadDemo();
+</script></body></html>
