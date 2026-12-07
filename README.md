@@ -1,27 +1,29 @@
 # AL-ZHIS TRADING AI
 
-Prototype web d'analyse technique multi-stratégies, construit autour de SMC + Price Action et du scalping.
+Prototype de plateforme d'analyse technique multi-stratégies, en français.
 
-## Fonctionnalités
-- 120 règles et variantes réparties en 9 familles.
-- Confluence haussière, baissière ou neutre.
-- Structure simplifiée : cassure, sweep de liquidité et FVG approximatif.
-- EMA, RSI, ATR approximatif, momentum et volume.
-- Données crypto publiques Binance pour BTCUSDT et ETHUSDT.
-- Import CSV OHLC pour EURUSD, XAUUSD et autres marchés.
-- Graphique, scores par famille et niveaux théoriques indicatifs.
-- Interface française, responsive, sans dépendance ni clé API.
+## Paramètres de travail
+- Instruments ciblés : EUR/USD, XAU/USD et BTC/USD.
+- Style : scalping.
+- Unités de temps prévues : M1, M5 et M15.
+- Méthodes : Smart Money Concepts et Price Action.
+- Concepts : BOS, CHoCH, Order Blocks, FVG, liquidité, rejets et configurations de chandeliers.
+- Biais : achat, vente ou neutre.
+- Gestion du risque : capital paramétrable, risque paramétrable et ratios 1:2 ou 1:3.
+
+## Fonctions du prototype
+- 120 règles de confluence réparties en 9 familles : SMC, Price Action, tendance, momentum, volatilité, Fibonacci, volume, chartisme et sessions.
+- Flux public Binance pour BTCUSDT et ETHUSDT.
+- Import CSV OHLC pour les autres marchés et pour les historiques MT5 / TradingView.
+- Diagnostic de structure, indicateurs, confluence par famille et registre des signaux.
+- Calculateur de niveaux ATR, budget de risque et objectif théorique.
+- Interface responsive en français.
 
 ## Lancer
-Ouvrir `index.html` dans un navigateur moderne. Le flux Binance nécessite Internet.
+Ouvrir `index.html` dans un navigateur moderne. Aucun compte, clé API privée ou abonnement n'est requis pour la version locale.
 
-## CSV
-En-têtes requis : `open,high,low,close`. `volume` et `time` sont facultatifs. Une ligne par bougie, dans l'ordre chronologique.
-
-## Profil intégré
-Scalping, M1/M5/M15, SMC + Price Action, BOS, CHoCH approximé, OB/FVG approximatifs, sweep, engulfing, rejets, momentum. Marchés visés : EURUSD, XAUUSD et BTCUSD/USDT.
+## Format CSV
+Colonnes obligatoires : `open,high,low,close`. Colonnes facultatives : `time`, `volume`. Séparateur virgule ou point-virgule.
 
 ## Limites
-Les 120 entrées sont des règles et variantes heuristiques, pas 120 stratégies indépendantes validées statistiquement. Plusieurs règles partagent les mêmes données. Le score d'accord n'est pas une probabilité de réussite. Les détections SMC à partir des seules bougies OHLC restent approximatives. Binance ne fournit ici que les paires crypto listées. Aucun ordre n'est envoyé et aucun compte de courtage n'est connecté.
-
-Le prototype sert à l'apprentissage et à l'analyse en démo. Avant tout usage réel, ajouter des tests historiques sans biais d'anticipation, frais, spreads, slippage, validation hors échantillon et contrôle de la qualité des données.
+Les 120 règles sont des variantes programmées, pas 120 stratégies indépendantes validées. Le score représente une confluence de règles, jamais une probabilité de gain. Les détections SMC basées uniquement sur OHLC sont des approximations. Les données crypto proviennent du flux public Binance; EUR/USD et XAU/USD nécessitent un CSV. Les calculs de risque ne déterminent pas automatiquement le lot exact, qui dépend du contrat, du courtier et de la devise du compte. Aucun backtest robuste, connexion courtier, ni passage d'ordre n'est fourni par ce prototype. Tester en simulation et vérifier les règles sur données historiques avant tout usage réel.
