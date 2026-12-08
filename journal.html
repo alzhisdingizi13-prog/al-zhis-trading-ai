@@ -7,6 +7,19 @@
 <header><div class="wrap"><h1>AL-ZHIS <span>TRADING AI</span></h1><p>Ton espace de suivi et d'apprentissage.</p><nav><a href="index.html">Analyse</a><a class="active" href="journal.html">Journal</a></nav></div></header>
 <main>
 <div class="notice">Le formulaire manuel sert aux exercices. Tu peux aussi importer un ancien rapport MT5, réel ou démo, en lecture seule. Aucun accès au compte et aucun ordre ne sont possibles. Ne saisis jamais ton mot de passe ici.</div>
+<section class="card" id="automaticMt5">
+<h2>Connecteur automatique MT5, historique uniquement</h2>
+<p class="muted small">Le serveur de synchronisation est installé. Le connecteur lit les opérations clôturées dans MT5 et les enregistre dans ton journal privé. Il ne peut ni ouvrir, ni modifier, ni fermer une opération.</p>
+<ol class="small">
+<li>Connecte-toi à ton espace personnel ci-dessous.</li>
+<li>Dans l’espace personnel, appuie sur <b>Générer le jeton MT5</b>, puis copie le jeton.</li>
+<li>Télécharge le fichier Expert Advisor ci-dessous et ouvre-le dans MetaEditor sur ton ordinateur.</li>
+<li>Compile-le, ajoute-le à un graphique MT5, puis colle le jeton dans le paramètre <b>InpSyncToken</b>.</li>
+<li>Dans MT5, ouvre Outils, Options, Expert Advisors. Autorise WebRequest pour cette adresse : <b>https://xbfedxsknznmutkwpyoo.supabase.co</b>.</li>
+</ol>
+<p><a href="https://raw.githubusercontent.com/alzhisdingizi13-prog/al-zhis-trading-ai/main/mt5/ALZHIS_ReadOnly_Journal_Sync.mq5" target="_blank" rel="noopener" style="color:#37c995">Télécharger le connecteur MT5 (.mq5)</a></p>
+<p class="small muted">Le jeton identifie ton espace. Ne le partage pas. Si tu le perds, révoque-le depuis ton espace personnel et crée-en un autre.</p>
+</section>
 
 <section class="card" id="mt5Import">
 <h2>Importer un historique MT5</h2>
