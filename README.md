@@ -1,29 +1,22 @@
 # AL-ZHIS TRADING AI
 
-Prototype de plateforme d'analyse technique multi-stratégies, en français.
+Prototype de recherche historique multi-marchés, avec interface française.
 
-## Paramètres de travail
-- Instruments ciblés : EUR/USD, XAU/USD et BTC/USD.
-- Style : scalping.
-- Unités de temps prévues : M1, M5 et M15.
-- Méthodes : Smart Money Concepts et Price Action.
-- Concepts : BOS, CHoCH, Order Blocks, FVG, liquidité, rejets et configurations de chandeliers.
-- Biais : achat, vente ou neutre.
-- Gestion du risque : capital paramétrable, risque paramétrable et ratios 1:2 ou 1:3.
-
-## Fonctions du prototype
-- 120 règles de confluence réparties en 9 familles : SMC, Price Action, tendance, momentum, volatilité, Fibonacci, volume, chartisme et sessions.
-- Flux public Binance pour BTCUSDT et ETHUSDT.
-- Import CSV OHLC pour les autres marchés et pour les historiques MT5 / TradingView.
-- Diagnostic de structure, indicateurs, confluence par famille et registre des signaux.
-- Calculateur de niveaux ATR, budget de risque et objectif théorique.
-- Interface responsive en français.
-
-## Lancer
-Ouvrir `index.html` dans un navigateur moderne. Aucun compte, clé API privée ou abonnement n'est requis pour la version locale.
+## Laboratoire historique
+- Import de plusieurs fichiers CSV OHLC en une analyse.
+- Mesures descriptives : autocorrélation des rendements, autocorrélation des rendements absolus et carrés, kurtosis excédentaire, regroupement de volatilité, ratio de volatilité extrême/médiane, asymétrie de volatilité baissière/haussière et drawdown.
+- Backtest pédagogique d'une règle composite EMA 9/21/50 + confirmation Price Action (engulfing ou sweep simplifié).
+- Découpage chronologique 70% développement / 30% validation.
+- Entrée à l'ouverture de la bougie suivante, frais et slippage paramétrables.
+- Hypothèse conservatrice : si stop et objectif sont touchés dans la même bougie, le stop est compté en premier.
+- Métriques : nombre d'opérations, taux positif, rendement net, facteur de profit et drawdown maximal.
 
 ## Format CSV
-Colonnes obligatoires : `open,high,low,close`. Colonnes facultatives : `time`, `volume`. Séparateur virgule ou point-virgule.
+En-têtes obligatoires : `open,high,low,close`. En-têtes facultatifs : `volume`, `time`, `date`, `datetime`, `timestamp`, `tick_volume`. Une bougie par ligne, ordre chronologique, séparateur virgule, point-virgule ou tabulation. Minimum 250 bougies par fichier. Chaque fichier est considéré comme un marché ou instrument distinct.
 
-## Limites
-Les 120 règles sont des variantes programmées, pas 120 stratégies indépendantes validées. Le score représente une confluence de règles, jamais une probabilité de gain. Les détections SMC basées uniquement sur OHLC sont des approximations. Les données crypto proviennent du flux public Binance; EUR/USD et XAU/USD nécessitent un CSV. Les calculs de risque ne déterminent pas automatiquement le lot exact, qui dépend du contrat, du courtier et de la devise du compte. Aucun backtest robuste, connexion courtier, ni passage d'ordre n'est fourni par ce prototype. Tester en simulation et vérifier les règles sur données historiques avant tout usage réel.
+## Portée et limites
+Aucun historique complet de tous les marchés n'est embarqué. Pour produire des résultats empiriques, l'utilisateur doit importer les fichiers historiques correspondant aux instruments et périodes voulus. Le flux public Binance de la page principale concerne seulement certaines paires crypto et n'est pas une base universelle de backtest.
+
+Les diagnostics statistiques décrivent les séries importées, ils ne démontrent pas une règle prédictive. La règle composite est un prototype heuristique, pas une stratégie validée ni une recommandation d'investissement. Les données OHLC ne permettent pas de reconstruire exactement l'ordre intrabougie, le carnet d'ordres, le spread variable, les frais réels, le financement, les dividendes, les rollovers ou les glissements extrêmes. Le backtest ne doit pas être utilisé pour prendre des décisions financières.
+
+Aucun ordre n'est envoyé. Aucun compte de courtage n'est connecté.
