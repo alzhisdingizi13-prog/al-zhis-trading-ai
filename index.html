@@ -1,81 +1,34 @@
 <!doctype html>
-<html lang="fr">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#10151b">
-<title>AL-ZHIS Trading AI</title>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#10151b"><title>AL-ZHIS Trading AI</title>
 <style>
-:root{color-scheme:dark;--bg:#0b1118;--panel:#141e29;--line:#293847;--text:#eef4f8;--muted:#9aabb8;--green:#37c995;--gold:#e6bd68;--red:#fa7888}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:15px/1.5 system-ui,Arial,sans-serif}
-header{padding:20px 16px;border-bottom:1px solid var(--line);background:#101923}
-.wrap{max-width:760px;margin:auto}h1{font-size:20px;letter-spacing:.06em;margin:0}h1 span{color:var(--green)}header p{margin:5px 0 0;color:var(--muted);font-size:13px}
-main{max-width:760px;margin:24px auto;padding:0 14px 40px}.card{background:var(--panel);border:1px solid var(--line);border-radius:15px;padding:18px;margin-bottom:15px}
-h2{font-size:16px;margin:0 0 12px}.muted{color:var(--muted)}.small{font-size:12px}
-label{display:block;font-size:13px;color:var(--muted);margin:12px 0 6px}
-select,input[type=text]{width:100%;background:#0d151e;color:var(--text);border:1px solid var(--line);border-radius:9px;padding:12px;font:inherit}
-.upload{display:flex;min-height:190px;align-items:center;justify-content:center;text-align:center;border:2px dashed #456071;border-radius:12px;padding:18px;background:#0e1822;cursor:pointer}
-.upload strong{display:block;color:var(--green);font-size:16px}.upload input{display:none}
-#preview{display:none;width:100%;max-height:430px;object-fit:contain;margin-top:14px;border-radius:10px;background:#080d12}
-button{width:100%;border:0;border-radius:10px;padding:14px;font:700 15px system-ui;cursor:pointer;margin-top:14px}
-.primary{background:var(--green);color:#062016}.secondary{background:#223342;color:var(--text)}
-.notice{border-left:3px solid var(--gold);padding:11px 13px;background:#282519;color:#f0dfb4;border-radius:5px;font-size:12px;margin-top:13px}
-.status{padding:13px;border:1px solid var(--line);border-radius:10px;background:#0d151e;margin-top:14px;font-size:13px}
-.pills{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}.pill{border:1px solid var(--line);border-radius:20px;padding:5px 9px;color:var(--muted);font-size:11px}
-footer{max-width:760px;padding:0 14px 30px;margin:auto;color:var(--muted);font-size:11px}
-@media(min-width:600px){.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.formgrid label{margin-top:0}}
-</style>
-</head>
-<body>
-<header><div class="wrap"><h1>AL-ZHIS <span>TRADING AI</span></h1><p>Analyse technique assistée, SMC et Price Action.</p></div></header>
+:root{color-scheme:dark;--bg:#0b1118;--panel:#141e29;--line:#293847;--text:#eef4f8;--muted:#9aabb8;--green:#37c995;--gold:#e6bd68}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:15px/1.5 system-ui,Arial,sans-serif}header{padding:20px 16px;border-bottom:1px solid var(--line);background:#101923}.wrap{max-width:760px;margin:auto}h1{font-size:20px;letter-spacing:.06em;margin:0}h1 span{color:var(--green)}header p{margin:5px 0 0;color:var(--muted);font-size:13px}main{max-width:760px;margin:24px auto;padding:0 14px 40px}.card{background:var(--panel);border:1px solid var(--line);border-radius:15px;padding:18px;margin-bottom:15px}h2{font-size:16px;margin:0 0 12px}.muted{color:var(--muted)}.small{font-size:12px}label{display:block;font-size:13px;color:var(--muted);margin:12px 0 6px}select,input[type=text],input[type=number]{width:100%;background:#0d151e;color:var(--text);border:1px solid var(--line);border-radius:9px;padding:12px;font:inherit}.upload{display:flex;min-height:150px;align-items:center;justify-content:center;text-align:center;border:2px dashed #456071;border-radius:12px;padding:18px;background:#0e1822;cursor:pointer}.upload strong{display:block;color:var(--green);font-size:16px}.upload input{display:none}#preview{display:none;width:100%;max-height:430px;object-fit:contain;margin-top:14px;border-radius:10px;background:#080d12}button{width:100%;border:0;border-radius:10px;padding:14px;font:700 15px system-ui;cursor:pointer;margin-top:14px}.primary{background:var(--green);color:#062016}.notice{border-left:3px solid var(--gold);padding:11px 13px;background:#282519;color:#f0dfb4;border-radius:5px;font-size:12px;margin-top:13px}.status{padding:13px;border:1px solid var(--line);border-radius:10px;background:#0d151e;margin-top:14px;font-size:13px}.pills{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}.pill{border:1px solid var(--line);border-radius:20px;padding:5px 9px;color:var(--muted);font-size:11px}.result{margin-top:14px;padding:14px;border:1px solid #315343;border-radius:10px;background:#10251f}.big{font-size:25px;font-weight:750;color:var(--green)}.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.grid label{margin-top:10px}.table{width:100%;border-collapse:collapse;font-size:13px}.table td,.table th{padding:9px 5px;border-bottom:1px solid var(--line);text-align:left}.table th{color:var(--muted);font-weight:600}footer{max-width:760px;padding:0 14px 30px;margin:auto;color:var(--muted);font-size:11px}@media(max-width:430px){.grid{grid-template-columns:1fr 1fr}}
+</style></head><body>
+<header><div class="wrap"><h1>AL-ZHIS <span>TRADING AI</span></h1><p>SMC + Price Action, analyse et outils pédagogiques.</p></div></header>
 <main>
-<section class="card">
-<h2>1. Ajouter ton graphique</h2>
-<p class="muted small">Prends une capture de ton graphique depuis TradingView ou MT5, puis sélectionne-la ici.</p>
-<label class="upload" for="chartImage"><span><strong>Choisir une capture d'écran</strong><span class="small muted">JPG, PNG ou WEBP, maximum 8 Mo</span></span><input id="chartImage" type="file" accept="image/png,image/jpeg,image/webp"></label>
-<img id="preview" alt="Aperçu de la capture choisie">
-<div id="fileInfo" class="small muted" aria-live="polite"></div>
-<div class="formgrid">
-<div><label for="market">Marché</label><select id="market"><option value="auto">Détection automatique</option><option>Forex</option><option>Métaux</option><option>Cryptomonnaies</option><option>Indices</option><option>Actions</option><option>Matières premières</option></select></div>
-<div><label for="timeframe">Unité de temps</label><select id="timeframe"><option>Détection automatique</option><option>M1</option><option>M5</option><option>M15</option><option>M30</option><option>H1</option><option>H4</option><option>D1</option><option>W1</option></select></div>
-</div>
-<label for="symbol">Nom du marché, si tu le connais (facultatif)</label><input id="symbol" type="text" placeholder="Exemple : EUR/USD, XAU/USD, BTC/USD">
-<button class="primary" id="analyze">ANALYSER LA CAPTURE</button>
-<div class="status" id="status" role="status">En attente d'une capture.</div>
-<div class="notice">Le moteur d'analyse par intelligence artificielle n'est pas encore relié. Cette page prépare l'envoi de la capture, mais elle ne prétendra pas l'avoir analysée tant que le service sécurisé ne sera pas installé.</div>
-</section>
-<section class="card">
-<h2>2. Ce que l'analyse doit fournir</h2>
-<div class="pills"><span class="pill">Tendance</span><span class="pill">Structure du marché</span><span class="pill">Liquidité</span><span class="pill">BOS / CHoCH</span><span class="pill">FVG / OB</span><span class="pill">Supports / résistances</span><span class="pill">Scénarios possibles</span><span class="pill">Invalidation</span></div>
-<p class="small muted">Le résultat final devra distinguer les observations visibles, les scénarios haussiers et baissiers, les niveaux d'invalidation et les éléments impossibles à confirmer sur une simple image.</p>
-</section>
-<section class="card">
-<h2>3. Marchés et tests</h2>
-<p class="small muted">L'objectif est de couvrir le Forex, les métaux, les cryptomonnaies, les indices, les actions et les matières premières. Les données en direct et les tests historiques seront ajoutés par source de données. Une capture seule ne fournit pas l'historique complet d'un marché.</p>
-<p class="small muted">Le taux de réussite ne sera affiché qu'après des tests historiques séparés, avec frais et glissement estimés. Un score de confluence ne sera jamais présenté comme une probabilité de gain.</p>
-</section>
-</main>
-<footer>Prototype en cours de raccordement. Aucun ordre n'est envoyé. Utilisation éducative et tests sur compte de démonstration uniquement.</footer>
+<section class="card"><h2>1. Ajouter ton graphique</h2><p class="muted small">Capture de TradingView ou MT5. Image JPG, PNG ou WEBP, maximum 8 Mo.</p>
+<label class="upload" for="chartImage"><span><strong>Choisir une capture d'écran</strong><span class="small muted">Appuie ici pour sélectionner ton image</span></span><input id="chartImage" type="file" accept="image/png,image/jpeg,image/webp"></label><img id="preview" alt="Aperçu de la capture choisie"><div id="fileInfo" class="small muted" aria-live="polite"></div>
+<div class="grid"><div><label for="market">Marché</label><select id="market"><option>Détection automatique</option><option>Forex</option><option>Métaux</option><option>Cryptomonnaies</option><option>Indices</option><option>Actions</option><option>Matières premières</option></select></div><div><label for="timeframe">Unité de temps</label><select id="timeframe"><option>Détection automatique</option><option>M1</option><option>M5</option><option>M15</option><option>M30</option><option>H1</option><option>H4</option><option>D1</option></select></div></div>
+<label for="symbol">Nom du marché, facultatif</label><input id="symbol" type="text" placeholder="EUR/USD, XAU/USD, BTC/USD"><button class="primary" id="analyze">ANALYSER LA CAPTURE</button><div class="status" id="status" role="status">En attente d'une capture.</div>
+<div class="notice">Le service IA n'est pas encore connecté. La page ne prétendra pas avoir analysé une image tant que le serveur sécurisé ne sera pas installé.</div></section>
+<section class="card"><h2>2. Calculateur de taille de position</h2><p class="small muted">Outil de calcul pour exercices et compte de démonstration. La valeur du point dépend du symbole et des conditions du courtier.</p>
+<div class="grid"><div><label for="balance">Capital fictif ($)</label><input id="balance" type="number" min="0" step="any" value="100"></div><div><label for="risk">Risque pédagogique (%)</label><select id="risk"><option value="0.5">0,5 %</option><option value="1">1 %</option><option value="2">2 %</option><option value="3">3 %</option><option value="5">5 %</option></select></div>
+<div><label for="entry">Prix d'entrée</label><input id="entry" type="number" step="any" placeholder="Ex. 2350.00"></div><div><label for="stop">Prix du stop (SL)</label><input id="stop" type="number" step="any" placeholder="Ex. 2345.00"></div>
+<div><label for="pointDistance">Distance entre entrée et SL</label><input id="pointDistance" type="number" step="any" min="0" placeholder="Calculée automatiquement"></div><div><label for="pointValue">Valeur d'un point pour 1 lot ($)</label><input id="pointValue" type="number" step="any" min="0" placeholder="À vérifier chez le courtier"></div>
+<div><label for="rr">Objectif risque/rendement</label><select id="rr"><option value="2">1:2</option><option value="3">1:3</option><option value="1.5">1:1,5</option></select></div><div><label for="direction">Sens du scénario</label><select id="direction"><option value="buy">Achat (BUY)</option><option value="sell">Vente (SELL)</option></select></div></div>
+<button class="primary" id="calculate">CALCULER</button><div class="result" id="calcResult" aria-live="polite"><div class="small muted">Résultat du calcul</div><div class="small">Entre les prix et la valeur du point pour obtenir une estimation.</div></div>
+<p class="small muted">Formule : montant de risque ÷ (distance du stop × valeur d'un point pour 1 lot). N'utilise pas une valeur de point supposée. Vérifie le contrat exact du symbole dans MT5.</p></section>
+<section class="card"><h2>3. Périodes d'activité du marché</h2><p class="small muted">Heures indicatives en heure de Kinshasa (UTC+1). Elles changent légèrement selon le passage à l'heure d'été en Europe et aux États-Unis.</p>
+<table class="table"><tr><th>Période</th><th>Heure Kinshasa</th><th>Intérêt</th></tr><tr><td>Ouverture Londres</td><td>09 h à 18 h</td><td>Activité Forex</td></tr><tr><td>Ouverture New York</td><td>14 h à 23 h</td><td>À surveiller en priorité</td></tr><tr><td>Chevauchement Londres + New York</td><td>14 h à 18 h</td><td>Souvent très actif sur EUR/USD et l'or</td></tr></table>
+<div class="notice">Ce sont des plages habituelles, pas une garantie de mouvement. Les annonces économiques peuvent provoquer des mouvements brusques. Les cryptomonnaies cotent 24 h/24, mais leur activité varie selon les jours et les actifs.</div></section>
+<section class="card"><h2>4. Ta méthode SMC + Price Action</h2><div class="pills"><span class="pill">H1 / M15 : contexte</span><span class="pill">M5 : confirmation</span><span class="pill">M1 : déclenchement</span><span class="pill">BOS / CHoCH</span><span class="pill">Sweep de liquidité</span><span class="pill">Order Block</span><span class="pill">FVG</span><span class="pill">Rejet / Engulfing</span></div>
+<ol class="small muted"><li>Lire la tendance sur H1 et M15.</li><li>Repérer une zone Order Block, FVG ou demande/offre.</li><li>Attendre une prise de liquidité, puis une confirmation BOS ou CHoCH.</li><li>Sur M5, attendre la confirmation. Sur M1, observer le déclencheur Price Action sur bougie clôturée.</li><li>Placer le niveau d'invalidation derrière la structure pertinente. Évaluer les objectifs vers la prochaine liquidité ou zone technique.</li></ol>
+<p class="small muted">Session prioritaire à étudier : New York, particulièrement le chevauchement avec Londres. Le ratio 1:2 est ton repère de test, pas une promesse de résultat.</p></section>
+<section class="card"><h2>5. Historique et fiabilité</h2><p class="small muted">Les tests devront séparer EUR/USD, XAU/USD et BTC/USD, puis les autres marchés. Le taux de réussite sera calculé seulement après des tests sur données réelles, avec frais, glissement et validation sur une période non utilisée pour régler la méthode. Un score de confluence n'est pas une probabilité de gain.</p></section>
+</main><footer>Prototype en cours de raccordement. Aucun ordre n'est envoyé. Outil éducatif et compte de démonstration uniquement.</footer>
 <script>
-const fileInput=document.getElementById('chartImage');
-const preview=document.getElementById('preview');
-const statusBox=document.getElementById('status');
-let selectedFile=null,objectUrl=null;
-fileInput.addEventListener('change',()=>{
- const f=fileInput.files&&fileInput.files[0];
- if(!f)return;
- if(!['image/png','image/jpeg','image/webp'].includes(f.type)){statusBox.textContent='Format non accepté. Choisis une image PNG, JPG ou WEBP.';fileInput.value='';return}
- if(f.size>8*1024*1024){statusBox.textContent='Image trop lourde. La limite est de 8 Mo.';fileInput.value='';return}
- selectedFile=f;
- if(objectUrl)URL.revokeObjectURL(objectUrl);
- objectUrl=URL.createObjectURL(f);preview.src=objectUrl;preview.style.display='block';
- document.getElementById('fileInfo').textContent=f.name+' • '+(f.size/1024/1024).toFixed(2)+' Mo';
- statusBox.textContent='Capture chargée sur ton appareil. Le service IA doit encore être connecté pour l'analyser.';
-});
-document.getElementById('analyze').addEventListener('click',()=>{
- if(!selectedFile){statusBox.textContent='Ajoute d’abord une capture de ton graphique.';return}
- statusBox.textContent='Capture prête. Analyse impossible pour le moment : le serveur sécurisé et le service IA ne sont pas encore configurés. Aucune analyse fictive n’a été produite.';
-});
-</script>
-</body>
-</html>
+const fileInput=document.getElementById('chartImage'),preview=document.getElementById('preview'),statusBox=document.getElementById('status');let selectedFile=null,objectUrl=null;
+fileInput.addEventListener('change',()=>{const f=fileInput.files&&fileInput.files[0];if(!f)return;if(!['image/png','image/jpeg','image/webp'].includes(f.type)){statusBox.textContent='Format non accepté. Choisis une image PNG, JPG ou WEBP.';fileInput.value='';return}if(f.size>8*1024*1024){statusBox.textContent='Image trop lourde. La limite est de 8 Mo.';fileInput.value='';return}selectedFile=f;if(objectUrl)URL.revokeObjectURL(objectUrl);objectUrl=URL.createObjectURL(f);preview.src=objectUrl;preview.style.display='block';document.getElementById('fileInfo').textContent=f.name+' • '+(f.size/1024/1024).toFixed(2)+' Mo';statusBox.textContent='Capture chargée. Le service IA doit encore être connecté.'});
+document.getElementById('analyze').addEventListener('click',()=>{if(!selectedFile){statusBox.textContent='Ajoute d’abord une capture de ton graphique.';return}statusBox.textContent='Capture prête. Analyse non disponible tant que le serveur sécurisé et le service IA ne sont pas configurés.'});
+document.getElementById('calculate').addEventListener('click',()=>{const balance=Number(document.getElementById('balance').value),risk=Number(document.getElementById('risk').value),entry=Number(document.getElementById('entry').value),stop=Number(document.getElementById('stop').value),manual=Number(document.getElementById('pointDistance').value),pv=Number(document.getElementById('pointValue').value),rr=Number(document.getElementById('rr').value),dir=document.getElementById('direction').value,out=document.getElementById('calcResult');const dist=manual>0?manual:Math.abs(entry-stop);if(!(balance>0&&entry>0&&stop>0&&dist>0&&pv>0)){out.innerHTML='<div class="small">Complète le capital, les prix d’entrée et de SL, ainsi que la valeur d’un point pour 1 lot. Vérifie cette valeur dans les spécifications du symbole.</div>';return}if((dir==='buy'&&stop>=entry)||(dir==='sell'&&stop<=entry)){out.innerHTML='<div class="small">Le SL ne correspond pas au sens choisi. Vérifie les prix.</div>';return}const cash=balance*risk/100,lots=cash/(dist*pv),target=dir==='buy'?entry+dist*rr:entry-dist*rr;out.innerHTML='<div class="small muted">RÉSULTAT PÉDAGOGIQUE</div><div class="big">'+lots.toFixed(4)+' lot(s)</div><div class="small">Risque simulé : <b>$'+cash.toFixed(2)+'</b></div><div class="small">Distance SL : <b>'+dist.toFixed(5)+'</b></div><div class="small">Objectif théorique '+('1:'+rr)+' : <b>'+target.toFixed(5)+'</b></div><div class="small muted">Calcul indicatif. Les contrats, devises, commissions et marges peuvent modifier le résultat.</div>'});
+</script></body></html>
