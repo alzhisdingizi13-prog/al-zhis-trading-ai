@@ -7,7 +7,24 @@
 <header><div class="wrap"><h1>AL-ZHIS <span>TRADING AI</span></h1><p>Ton espace de suivi et d'apprentissage.</p><nav><a href="index.html">Analyse</a><a class="active" href="journal.html">Journal</a></nav></div></header>
 <main>
 <div class="notice">Journal personnel pour exercices et compte de démonstration. Il ne se connecte pas à un compte MT5 réel et ne transmet aucun ordre. N'entre jamais ton mot de passe MT5 ici.</div>
-<section class="card"><h2>Ajouter une opération de démonstration</h2><form id="tradeForm">
+
+<section class="card" id="mt5Import">
+<h2>Importer un historique MT5</h2>
+<p class="muted small">CSV et HTML sont simplement deux formats de fichier. CSV ressemble à un tableau de données. HTML est un rapport que MT5 peut enregistrer comme une page web.</p>
+<div class="notice">Importation locale et en lecture seule. Le fichier reste dans ce navigateur. Aucun mot de passe n'est demandé. Cette page sert à conserver et consulter un historique passé, pas à guider des opérations en direct.</div>
+<label for="mt5file">Choisir le fichier historique exporté depuis MT5</label>
+<input id="mt5file" type="file" accept=".csv,.htm,.html,.txt">
+<button class="primary" id="importMt5" type="button">LIRE LE FICHIER MT5</button>
+<p id="importStatus" class="small muted" aria-live="polite">Aucun fichier choisi.</p>
+<div class="stats">
+<div class="stat"><b id="mt5Count">0</b><span>Opérations importées</span></div>
+<div class="stat"><b id="mt5Net">0</b><span>Résultat net du fichier</span></div>
+<div class="stat"><b id="mt5Fees">0</b><span>Commissions + swaps</span></div>
+<div class="stat"><b id="mt5Symbols">0</b><span>Marchés détectés</span></div>
+</div>
+<div class="actions" style="margin-top:12px"><span class="small muted">Historique importé sur cet appareil</span><button id="clearMt5" class="danger" type="button">Effacer l'historique importé</button></div>
+<div id="mt5History" class="tablewrap"><div class="empty">Aucun historique importé.</div></div>
+</section>\n<section class="card"><h2>Ajouter une opération de démonstration</h2><form id="tradeForm">
 <div class="grid">
 <div><label for="date">Date</label><input id="date" type="date" required></div>
 <div><label for="symbol">Marché</label><select id="symbol"><option>EUR/USD</option><option>XAU/USD</option><option>BTC/USD</option><option>Autre</option></select></div>
@@ -27,7 +44,7 @@
 <section class="card"><div class="actions"><h2 style="margin:0">Historique</h2><button id="export" class="danger" type="button">Exporter en CSV</button></div><div id="history" class="tablewrap"><div class="empty">Aucune opération enregistrée pour le moment.</div></div></section>
 </main>
 <script>
-const KEY='alzhis_trading_journal_demo_v1';const $=id=>document.getElementById(id);let records=[];try{records=JSON.parse(localStorage.getItem(KEY)||'[]');if(!Array.isArray(records))records=[]}catch(e){records=[]}
+const KEY='alzhis_trading_journal_demo_v1';const MT5KEY='alzhis_mt5_history_archive_v1';const $=id=>document.getElementById(id);let mt5Records=[];try{mt5Records=JSON.parse(localStorage.getItem(MT5KEY)||'[]');if(!Array.isArray(mt5Records))mt5Records=[]}catch(e){mt5Records=[]}let records=[];try{records=JSON.parse(localStorage.getItem(KEY)||'[]');if(!Array.isArray(records))records=[]}catch(e){records=[]}
 $('date').value=new Date().toISOString().slice(0,10);
 function save(){localStorage.setItem(KEY,JSON.stringify(records));render()}
 function render(){const closed=records.filter(x=>x.result==='win'||x.result==='loss');const wins=closed.filter(x=>x.result==='win').length;const losses=closed.filter(x=>x.result==='loss').length;$('total').textContent=records.length;$('wins').textContent=wins;$('losses').textContent=losses;$('rate').textContent=closed.length?Math.round(wins/closed.length*100)+' %':'0 %';if(!records.length){$('history').innerHTML='<div class="empty">Aucune opération enregistrée pour le moment.</div>';return}const rows=[...records].reverse().map(x=>'<tr><td>'+x.date+'</td><td>'+esc(x.symbol)+'</td><td>'+esc(x.side)+'</td><td>'+esc(x.tf)+'</td><td>'+esc(x.setup)+'</td><td class="'+(x.result==='win'?'win':x.result==='loss'?'loss':'')+'">'+esc(label(x.result))+'</td><td>'+(x.rr||'')+'</td><td><button type="button" class="danger" data-delete="'+x.id+'">Supprimer</button></td></tr>').join('');$('history').innerHTML='<table><thead><tr><th>Date</th><th>Marché</th><th>Sens</th><th>Unité</th><th>Configuration</th><th>Résultat</th><th>R</th><th></th></tr></thead><tbody>'+rows+'</tbody></table>'}
