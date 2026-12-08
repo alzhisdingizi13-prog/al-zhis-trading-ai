@@ -151,8 +151,9 @@ void SyncHistory()
 
 int OnInit()
 {
-   if(InpSyncIntervalSeconds<30) InpSyncIntervalSeconds=30;
-   EventSetTimer(InpSyncIntervalSeconds);
+   int interval = InpSyncIntervalSeconds;
+   if(interval<30) interval=30;
+   EventSetTimer(interval);
    Print("AL-ZHIS Journal Sync actif en lecture seule. Aucun ordre ne sera envoyé.");
    SyncHistory();
    return INIT_SUCCEEDED;
