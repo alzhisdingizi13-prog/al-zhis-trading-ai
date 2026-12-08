@@ -2,6 +2,9 @@
 
 Prototype de recherche historique multi-marchés, avec interface française.
 
+## Guide de collecte des données
+Voir [GUIDE_HISTORIQUES_MT5.md](GUIDE_HISTORIQUES_MT5.md) pour exporter les bougies MT5 et les importer dans le laboratoire.
+
 ## Laboratoire historique
 - Import de plusieurs fichiers CSV OHLC en une analyse.
 - Mesures descriptives : autocorrélation des rendements, autocorrélation des rendements absolus et carrés, kurtosis excédentaire, regroupement de volatilité, ratio de volatilité extrême/médiane, asymétrie de volatilité baissière/haussière et drawdown.
