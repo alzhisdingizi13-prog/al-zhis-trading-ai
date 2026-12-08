@@ -1,14 +1,34 @@
 <!doctype html>
-<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#10151b"><title>Journal personnel</title>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#10151b">
+<title>Journal</title>
 <style>
 :root{color-scheme:dark;--bg:#0b1118;--panel:#141e29;--line:#293847;--text:#eef4f8;--muted:#9aabb8;--green:#37c995}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:15px/1.5 system-ui,Arial,sans-serif}header{padding:18px 15px;border-bottom:1px solid var(--line);background:#101923}.wrap,main{max-width:760px;margin:auto}h1{font-size:20px;margin:0}h1 span{color:var(--green)}nav{display:flex;gap:10px;margin-top:12px}nav a{color:var(--muted);text-decoration:none;border:1px solid var(--line);padding:7px 12px;border-radius:20px;font-size:13px}nav a.active{color:var(--green);border-color:var(--green)}main{padding:22px 14px 40px}.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:17px;margin-bottom:14px}label{display:block;color:var(--muted);font-size:13px;margin:10px 0 5px}input,textarea{width:100%;background:#0d151e;color:var(--text);border:1px solid var(--line);border-radius:9px;padding:11px;font:inherit}textarea{min-height:120px}button{border:0;border-radius:9px;padding:12px 15px;font:700 14px system-ui;cursor:pointer}.primary{background:var(--green);color:#062016;width:100%;margin-top:14px}.entry{border-top:1px solid var(--line);padding:12px 0}.muted{color:var(--muted);font-size:12px}
-</style></head><body><header><div class="wrap"><h1>AL-ZHIS <span>JOURNAL</span></h1><nav><a href="index.html">Accueil</a><a class="active" href="journal.html">Notes</a></nav></div></header>
-<main><section class="card"><h2>Notes personnelles</h2><label for="noteTitle">Titre</label><input id="noteTitle" maxlength="100" placeholder="Titre"><label for="noteBody">Note</label><textarea id="noteBody" maxlength="5000" placeholder="Écrire une note..."></textarea><button class="primary" id="save">ENREGISTRER</button><p class="muted">Notes enregistrées uniquement sur cet appareil.</p></section><section class="card"><h2>Mes notes</h2><div id="notes"></div></section></main>
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:15px/1.5 system-ui,Arial,sans-serif}
+header{padding:18px 15px;border-bottom:1px solid var(--line);background:#101923}.wrap,main{max-width:760px;margin:auto}h1{font-size:20px;margin:0}h1 span{color:var(--green)}nav{display:flex;gap:10px;margin-top:12px}nav a{color:var(--muted);text-decoration:none;border:1px solid var(--line);padding:7px 12px;border-radius:20px;font-size:13px}nav a.active{color:var(--green);border-color:var(--green)}
+main{padding:22px 14px 40px}.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:17px;margin-bottom:14px}label{display:block;color:var(--muted);font-size:13px;margin:10px 0 5px}input,textarea{width:100%;background:#0d151e;color:var(--text);border:1px solid var(--line);border-radius:9px;padding:11px;font:inherit}textarea{min-height:120px}button{border:0;border-radius:9px;padding:12px 15px;font:700 14px system-ui;cursor:pointer}.primary{background:var(--green);color:#062016;width:100%;margin-top:14px}.entry{border-top:1px solid var(--line);padding:12px 0}.muted{color:var(--muted);font-size:12px}
+</style>
+</head>
+<body>
+<header><div class="wrap"><h1>AL-ZHIS <span>JOURNAL</span></h1><nav><a href="index.html">Accueil</a><a class="active" href="journal.html">Notes</a></nav></div></header>
+<main>
+<section class="card">
+<label for="noteTitle">Titre</label><input id="noteTitle" maxlength="100" placeholder="Titre">
+<label for="noteBody">Note</label><textarea id="noteBody" maxlength="5000" placeholder="Écrire..."></textarea>
+<button class="primary" id="save">ENREGISTRER</button>
+</section>
+<section class="card"><div id="notes"></div></section>
+</main>
 <script>
 const KEY='alzhis_personal_notes_v1';let notes=[];try{notes=JSON.parse(localStorage.getItem(KEY)||'[]');if(!Array.isArray(notes))notes=[]}catch(e){notes=[]}
-const $=id=>document.getElementById(id);function render(){const root=$('notes');if(!notes.length){root.textContent='Aucune note.';return}root.innerHTML=[...notes].reverse().map(n=>'<article class="entry"><b>'+esc(n.title||'Sans titre')+'</b><p class="muted">'+esc(n.date)+'</p><p>'+esc(n.body).replace(/\n/g,'<br>')+'</p><button data-del="'+n.id+'">Supprimer</button></article>').join('')}
+const $=id=>document.getElementById(id);
 function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function render(){const root=$('notes');if(!notes.length){root.textContent='Aucune note.';return}root.innerHTML=[...notes].reverse().map(n=>'<article class="entry"><b>'+esc(n.title||'Sans titre')+'</b><p class="muted">'+esc(n.date)+'</p><p>'+esc(n.body).replace(/\n/g,'<br>')+'</p><button data-del="'+n.id+'">Supprimer</button></article>').join('')}
 $('save').addEventListener('click',()=>{const body=$('noteBody').value.trim();if(!body)return;notes.push({id:Date.now().toString(),title:$('noteTitle').value.trim(),body,date:new Date().toLocaleString('fr-FR')});localStorage.setItem(KEY,JSON.stringify(notes));$('noteTitle').value='';$('noteBody').value='';render()});
 $('notes').addEventListener('click',e=>{const b=e.target.closest('[data-del]');if(!b)return;notes=notes.filter(n=>n.id!==b.dataset.del);localStorage.setItem(KEY,JSON.stringify(notes));render()});render();
-</script></body></html>
+</script>
+</body>
+</html>
