@@ -1,34 +1,40 @@
 <!doctype html>
 <html lang="fr">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#10151b">
-<title>Journal</title>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#10151b">
+<title>AL-ZHIS Journal</title>
 <style>
 :root{color-scheme:dark;--bg:#0b1118;--panel:#141e29;--line:#293847;--text:#eef4f8;--muted:#9aabb8;--green:#37c995}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:15px/1.5 system-ui,Arial,sans-serif}
-header{padding:18px 15px;border-bottom:1px solid var(--line);background:#101923}.wrap,main{max-width:760px;margin:auto}h1{font-size:20px;margin:0}h1 span{color:var(--green)}nav{display:flex;gap:10px;margin-top:12px}nav a{color:var(--muted);text-decoration:none;border:1px solid var(--line);padding:7px 12px;border-radius:20px;font-size:13px}nav a.active{color:var(--green);border-color:var(--green)}
-main{padding:22px 14px 40px}.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:17px;margin-bottom:14px}label{display:block;color:var(--muted);font-size:13px;margin:10px 0 5px}input,textarea{width:100%;background:#0d151e;color:var(--text);border:1px solid var(--line);border-radius:9px;padding:11px;font:inherit}textarea{min-height:120px}button{border:0;border-radius:9px;padding:12px 15px;font:700 14px system-ui;cursor:pointer}.primary{background:var(--green);color:#062016;width:100%;margin-top:14px}.entry{border-top:1px solid var(--line);padding:12px 0}.muted{color:var(--muted);font-size:12px}
-</style>
-</head>
-<body>
-<header><div class="wrap"><h1>AL-ZHIS <span>JOURNAL</span></h1><nav><a href="index.html">Accueil</a><a class="active" href="journal.html">Notes</a></nav></div></header>
-<main>
-<section class="card">
-<label for="noteTitle">Titre</label><input id="noteTitle" maxlength="100" placeholder="Titre">
-<label for="noteBody">Note</label><textarea id="noteBody" maxlength="5000" placeholder="Écrire..."></textarea>
-<button class="primary" id="save">ENREGISTRER</button>
-</section>
-<section class="card"><div id="notes"></div></section>
-</main>
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:14px/1.5 system-ui,Arial,sans-serif}header{padding:17px 15px;border-bottom:1px solid var(--line);background:#101923}.wrap,main{max-width:1000px;margin:auto}h1{font-size:20px;margin:0}h1 span{color:var(--green)}nav{display:flex;gap:9px;margin-top:11px}nav a{color:var(--muted);text-decoration:none;border:1px solid var(--line);padding:6px 12px;border-radius:20px;font-size:13px}nav a.active{color:var(--green);border-color:var(--green)}
+main{padding:20px 14px 40px}.layout{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(280px,.75fr);gap:14px}.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:14px;min-width:0}h2{font-size:16px;margin:0 0 13px}label{display:block;color:var(--muted);font-size:12px;margin:10px 0 5px}input,textarea,select{width:100%;background:#0d151e;color:var(--text);border:1px solid var(--line);border-radius:8px;padding:10px;font:inherit}textarea{min-height:125px;resize:vertical}.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}button{border:0;border-radius:8px;padding:10px 13px;font:700 13px system-ui;cursor:pointer}.primary{background:var(--green);color:#062016;width:100%;margin-top:13px}.secondary{background:#243443;color:var(--text);border:1px solid var(--line)}.toolbar{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:12px}.toolbar strong{font-size:15px}.week,.days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}.week div{text-align:center;color:var(--muted);font-size:11px;padding:5px 0}.day{min-height:58px;background:#0d151e;border:1px solid var(--line);border-radius:7px;padding:5px;text-align:left;color:var(--text);font-size:12px;position:relative}.day.out{opacity:.35}.day.today{border-color:var(--green)}.day.selected{background:#17372e;border-color:var(--green)}.dot{display:block;width:6px;height:6px;background:var(--green);border-radius:50%;margin-top:5px}.muted{color:var(--muted);font-size:12px}.entry{border-top:1px solid var(--line);padding:12px 0}.entry h3{font-size:14px;margin:0 0 5px}.entry p{white-space:pre-wrap;overflow-wrap:anywhere;margin:8px 0}.tag{display:inline-block;border:1px solid var(--line);border-radius:20px;padding:2px 8px;color:var(--muted);font-size:11px}.actions{display:flex;gap:7px}.actions button{padding:7px 10px}.empty{color:var(--muted);padding:12px 0}@media(max-width:720px){.layout{grid-template-columns:1fr}.day{min-height:47px;padding:4px}}
+</style></head>
+<body><header><div class="wrap"><h1>AL-ZHIS <span>JOURNAL</span></h1><nav><a href="index.html">Accueil</a><a class="active" href="journal.html">Journal</a></nav></div></header>
+<main><div class="layout"><div>
+<section class="card"><h2 id="formHeading">Nouvelle note</h2><input type="hidden" id="editId">
+<label for="title">Titre</label><input id="title" maxlength="120" placeholder="Titre de la note">
+<div class="grid2"><div><label for="date">Date</label><input id="date" type="date"></div><div><label for="category">Catégorie</label><select id="category"><option>Personnel</option><option>Idées</option><option>Objectifs</option><option>Travail</option><option>Études</option><option>Autre</option></select></div></div>
+<label for="body">Contenu</label><textarea id="body" maxlength="8000" placeholder="Écrire une note..."></textarea>
+<button class="primary" id="save">ENREGISTRER</button></section>
+<section class="card"><h2>Mes notes</h2><input id="search" placeholder="Rechercher dans les notes..."><div id="notes"></div></section>
+</div><div>
+<section class="card"><div class="toolbar"><button class="secondary" id="prev" aria-label="Mois précédent">‹</button><strong id="month"></strong><button class="secondary" id="next" aria-label="Mois suivant">›</button></div><div class="toolbar"><button class="secondary" id="today">Aujourd'hui</button><span class="muted" id="year"></span></div><div class="week"><div>Lun</div><div>Mar</div><div>Mer</div><div>Jeu</div><div>Ven</div><div>Sam</div><div>Dim</div></div><div class="days" id="days"></div></section>
+<section class="card"><h2 id="selectedHeading">Notes du jour</h2><div id="dayNotes" class="muted">Sélectionne une date.</div></section>
+</div></div></main>
 <script>
-const KEY='alzhis_personal_notes_v1';let notes=[];try{notes=JSON.parse(localStorage.getItem(KEY)||'[]');if(!Array.isArray(notes))notes=[]}catch(e){notes=[]}
-const $=id=>document.getElementById(id);
+const KEY='alzhis_personal_notes_v1', $=id=>document.getElementById(id);
+let notes=[];try{notes=JSON.parse(localStorage.getItem(KEY)||'[]');if(!Array.isArray(notes))notes=[]}catch(e){notes=[]}
+const now=new Date();let view=new Date(now.getFullYear(),now.getMonth(),1),selected=iso(now);
+function iso(d){return [d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-')}
+function save(){localStorage.setItem(KEY,JSON.stringify(notes))}
 function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
-function render(){const root=$('notes');if(!notes.length){root.textContent='Aucune note.';return}root.innerHTML=[...notes].reverse().map(n=>'<article class="entry"><b>'+esc(n.title||'Sans titre')+'</b><p class="muted">'+esc(n.date)+'</p><p>'+esc(n.body).replace(/\n/g,'<br>')+'</p><button data-del="'+n.id+'">Supprimer</button></article>').join('')}
-$('save').addEventListener('click',()=>{const body=$('noteBody').value.trim();if(!body)return;notes.push({id:Date.now().toString(),title:$('noteTitle').value.trim(),body,date:new Date().toLocaleString('fr-FR')});localStorage.setItem(KEY,JSON.stringify(notes));$('noteTitle').value='';$('noteBody').value='';render()});
-$('notes').addEventListener('click',e=>{const b=e.target.closest('[data-del]');if(!b)return;notes=notes.filter(n=>n.id!==b.dataset.del);localStorage.setItem(KEY,JSON.stringify(notes));render()});render();
-</script>
-</body>
-</html>
+function dateLabel(s){if(!s)return '';return new Date(s+'T12:00:00').toLocaleDateString('fr-FR',{day:'numeric',month:'long',year:'numeric'})}
+function renderCalendar(){const y=view.getFullYear(),m=view.getMonth();$('month').textContent=view.toLocaleDateString('fr-FR',{month:'long'});$('year').textContent=y;const first=(new Date(y,m,1).getDay()+6)%7,start=new Date(y,m,1-first),html=[];for(let i=0;i<42;i++){const d=new Date(start);d.setDate(start.getDate()+i);const key=iso(d),has=notes.some(n=>n.date===key);html.push('<button class="day '+(d.getMonth()!==m?'out ':'')+(key===iso(now)?'today ':'')+(key===selected?'selected':'')+'" data-date="'+key+'">'+d.getDate()+(has?'<span class="dot"></span>':'')+'</button>')}$('days').innerHTML=html.join('')}
+function renderNotes(){const q=$('search').value.trim().toLowerCase(),list=[...notes].filter(n=>(n.title+' '+n.body+' '+(n.category||'')).toLowerCase().includes(q)).sort((a,b)=>(b.date||'').localeCompare(a.date||''));$('notes').innerHTML=list.length?list.map(n=>'<article class="entry"><h3>'+esc(n.title||'Sans titre')+'</h3><span class="muted">'+esc(dateLabel(n.date))+'</span> <span class="tag">'+esc(n.category||'Personnel')+'</span><p>'+esc(n.body)+'</p><div class="actions"><button class="secondary" data-edit="'+esc(n.id)+'">Modifier</button><button class="secondary" data-del="'+esc(n.id)+'">Supprimer</button></div></article>').join(''):'<div class="empty">Aucune note.</div>'}
+function renderDay(){const list=notes.filter(n=>n.date===selected);$('selectedHeading').textContent='Notes du '+dateLabel(selected);$('dayNotes').innerHTML=list.length?list.map(n=>'<div class="entry"><b>'+esc(n.title||'Sans titre')+'</b><div class="muted">'+esc(n.category||'Personnel')+'</div><p>'+esc(n.body)+'</p></div>').join(''):'Aucune note pour cette date.'}
+function render(){renderCalendar();renderNotes();renderDay()}
+$('date').value=selected;
+$('save').onclick=()=>{const body=$('body').value.trim();if(!body)return;const id=$('editId').value;const item={id:id||Date.now().toString(),title:$('title').value.trim(),body,date:$('date').value||iso(now),category:$('category').value};if(id)notes=notes.map(n=>n.id===id?item:n);else notes.push(item);save();selected=item.date;view=new Date(selected+'T12:00:00');$('title').value='';$('body').value='';$('editId').value='';$('formHeading').textContent='Nouvelle note';$('save').textContent='ENREGISTRER';$('date').value=selected;render()};
+$('notes').onclick=e=>{const edit=e.target.closest('[data-edit]'),del=e.target.closest('[data-del]');if(edit){const n=notes.find(x=>x.id===edit.dataset.edit);if(!n)return;$('editId').value=n.id;$('title').value=n.title||'';$('body').value=n.body||'';$('date').value=n.date||iso(now);$('category').value=n.category||'Personnel';$('formHeading').textContent='Modifier la note';$('save').textContent='ENREGISTRER LES MODIFICATIONS';window.scrollTo({top:0,behavior:'smooth'})}if(del){notes=notes.filter(n=>n.id!==del.dataset.del);save();render()}};
+$('days').onclick=e=>{const b=e.target.closest('[data-date]');if(!b)return;selected=b.dataset.date;$('date').value=selected;render()};
+$('prev').onclick=()=>{view.setMonth(view.getMonth()-1);renderCalendar()};$('next').onclick=()=>{view.setMonth(view.getMonth()+1);renderCalendar()};$('today').onclick=()=>{view=new Date(now.getFullYear(),now.getMonth(),1);selected=iso(now);$('date').value=selected;render()};$('search').oninput=renderNotes;render();
+</script></body></html>
