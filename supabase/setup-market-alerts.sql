@@ -16,7 +16,10 @@ select cron.schedule(
   'alzhis-market-telegram-every-10-min',
   '*/10 * * * *',
   $$
-  select net.http_post(
+  select vault.create_secret(
+  'REMPLACE_PAR_LA_VALEUR_DE_ALERTS_CRON_SECRET',
+  'alerts_cron_secret'
+);
     url := 'https://xbfedxsknznmutkwpyoo.supabase.co/functions/v1/market-telegram-alerts',
     headers := jsonb_build_object(
       'Content-Type', 'application/json',
