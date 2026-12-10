@@ -1,12 +1,16 @@
 -- AL-ZHIS TRADING AI
--- À exécuter dans le SQL Editor du projet Supabase après avoir ajouté les secrets Edge Function.
--- Remplace la valeur ci-dessous par la même valeur que ALERTS_CRON_SECRET.
+-- 1) Ajoute TWELVE_DATA_API_KEY, TELEGRAM_BOT_TOKEN, TELEGRAM_CHAT_ID
+--    et ALERTS_CRON_SECRET dans Supabase > Edge Functions > Secrets.
+-- 2) Remplace la valeur provisoire ci-dessous par la valeur exacte de ALERTS_CRON_SECRET.
+-- 3) Exécute ce script dans le SQL Editor du projet.
 
-create extension if not exists pg_cron;
+create extension if not exists pg_cron with schema pg_catalog;
 create extension if not exists pg_net;
-create extension if not exists supabase_vault;
 
-select vault.create_secret('REMPLACE_PAR_ALERTS_CRON_SECRET', 'alerts_cron_secret');
+select vault.create_secret(
+  'REMPLACE_PAR_LA_VALEUR_DE_ALERTS_CRON_SECRET',
+  'alerts_cron_secret'
+);
 
 select cron.schedule(
   'alzhis-market-telegram-every-10-min',
