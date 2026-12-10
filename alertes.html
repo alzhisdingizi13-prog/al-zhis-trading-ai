@@ -12,7 +12,15 @@
 <button id="save">ACTIVER LE RAPPEL</button><div class="status" id="status" role="status">Aucun rappel configuré sur cet appareil.</div>
 <button id="test" style="background:#243443;color:var(--text);border:1px solid var(--line)">TESTER LA NOTIFICATION</button>
 <div class="notice">Limite actuelle : ce rappel fonctionne dans ce navigateur lorsque la page reste ouverte. Il ne détecte pas encore les tendances en direct et ne surveille pas MT5 en arrière-plan.</div></section>
-<section class="card"><h2>Critères d'une alerte de tendance</h2><p class="muted">Le moteur de signal devra vérifier les éléments suivants avant d'afficher une alerte :</p><span class="tag">Structure H1 / M15</span><span class="tag">Sweep de liquidité</span><span class="tag">CHoCH / BOS confirmé</span><span class="tag">Impulsion</span><span class="tag">Order Block</span><span class="tag">FVG</span><span class="tag">Rejet / Engulfing</span><p class="muted">Une alerte complète indiquera l'actif, le sens haussier ou baissier, les unités de temps, les confirmations, le niveau d'invalidation et les éléments encore incertains.</p></section>
+<section class="card"><h2>Alertes Telegram automatiques</h2>
+<p class="muted">Le moteur sécurisé est déployé sur Supabase. Il prépare un bulletin de données Twelve Data pour EUR/USD, XAU/USD et BTC/USD, avec prix, RSI(14), ATR(14) et moyenne mobile 20. L'envoi automatique attend encore les clés privées et l'activation du calendrier.</p>
+<p><strong>Secrets à ajouter dans Supabase, Edge Functions, Secrets :</strong></p>
+<p class="muted">TWELVE_DATA_API_KEY<br>TELEGRAM_BOT_TOKEN<br>TELEGRAM_CHAT_ID<br>ALERTS_CRON_SECRET</p>
+<p class="muted">Utilise la même valeur secrète pour ALERTS_CRON_SECRET et pour la ligne correspondante du script SQL. Ne colle jamais ces valeurs dans cette page ou dans GitHub.</p>
+<p><a href="https://supabase.com/dashboard/project/xbfedxsknznmutkwpyoo/functions/secrets" target="_blank" rel="noopener" style="color:var(--green)">Ouvrir les secrets Supabase</a></p>
+<p class="muted">Après l'ajout des secrets, exécute le fichier <strong>supabase/setup-market-alerts.sql</strong> dans le SQL Editor du projet. Le calendrier enverra un bulletin toutes les 10 minutes.</p>
+<div class="notice">Les bulletins affichent des statistiques descriptives. Ils ne donnent pas d'instructions d'achat ou de vente. Le fournisseur peut limiter certains symboles selon ton abonnement.</div></section>
+<section class="card"><h2>Indicateurs suivis</h2><p class="muted">Ces notions restent des éléments d’étude à vérifier sur les graphiques :</p><span class="tag">Structure H1 / M15</span><span class="tag">Sweep de liquidité</span><span class="tag">CHoCH / BOS confirmé</span><span class="tag">Impulsion</span><span class="tag">Order Block</span><span class="tag">FVG</span><span class="tag">Rejet / Engulfing</span><p class="muted">Les alertes Telegram automatiques actuelles se limitent aux cours et indicateurs calculés à partir des bougies reçues.</p></section>
 </main>
 <script>
 const $=id=>document.getElementById(id),KEY='alzhis_market_alert_settings_v1';let cfg={};try{cfg=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){cfg={}}
